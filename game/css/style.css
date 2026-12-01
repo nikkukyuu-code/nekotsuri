@@ -171,3 +171,6 @@ img.gold { filter: drop-shadow(0 0 6px #ffd24a) brightness(1.1); }
 .sub-back:active { transform: translateY(1px); }
 .sub-back:focus-visible { outline: 2px solid #5fe0ff; outline-offset: 1px; }
 .sub-head > .sub-back { flex-shrink: 0; }
+
+/* footer links (incl. アクションゲームの庵): tighter lines so the title screen keeps fitting */
+#scr-title .foot { line-height: 1.25; }
