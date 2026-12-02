@@ -185,3 +185,74 @@ img.gold { filter: drop-shadow(0 0 6px #ffd24a) brightness(1.1); }
 
 #scr-title .nk-feat { margin: 4px auto 8px; padding: 0 6px; }
 
+/* compact one-row pills on game title/menu screens so the footer stays in view */
+.nk-feat-short { display: none; }
+#screen-menu .nk-feat,
+#screen-title .nk-feat,
+#scr-title .nk-feat,
+.start-card .nk-feat,
+#nkFeat.nk-feat {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 4px;
+  width: calc(100% - 10px);
+  max-width: 360px;
+  margin: 2px auto;
+  padding: 0 4px;
+  flex-shrink: 0;
+}
+#screen-menu .nk-feat-full,
+#screen-title .nk-feat-full,
+#scr-title .nk-feat-full,
+.start-card .nk-feat-full,
+#nkFeat .nk-feat-full { display: none; }
+#screen-menu .nk-feat-short,
+#screen-title .nk-feat-short,
+#scr-title .nk-feat-short,
+.start-card .nk-feat-short,
+#nkFeat .nk-feat-short { display: inline; }
+#screen-menu .nk-feat-a,
+#screen-title .nk-feat-a,
+#scr-title .nk-feat-a,
+.start-card .nk-feat-a,
+#nkFeat .nk-feat-a {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 4px 5px;
+  font-size: 0.62rem;
+  line-height: 1.2;
+  border-radius: 999px;
+  border-width: 1.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 1px 0 rgba(0,0,0,.28);
+}
+
+@media (max-height: 800px) {
+  #scr-title .nk-feat { margin: 0 auto 2px; }
+  #scr-title { gap: 4px; padding: 4px 12px 2px; }
+  #scr-title .logo { margin-top: 0; font-size: 1.6rem; }
+  #scr-title .hero { aspect-ratio: 1376 / 320; }
+  #scr-title .save-notice { font-size: .58rem; line-height: 1.22; padding: 4px 7px; }
+  #scr-title .btn { min-height: 40px; padding: 4px 6px; }
+  #scr-title .btn.big { min-height: 48px; }
+  #scr-title .foot, #scr-title .meta { font-size: .68rem; line-height: 1.2; }
+}
+@media (max-height: 700px) {
+  #scr-title .hero { aspect-ratio: 1376 / 300; }
+  #scr-title .save-notice { font-size: .56rem; line-height: 1.2; padding: 3px 6px; }
+}
+@media (max-height: 580px) {
+  #scr-title { gap: 3px; padding: 3px 10px 0; }
+  #scr-title .hero { aspect-ratio: 1376 / 260; }
+  #scr-title .save-notice { font-size: .52rem; line-height: 1.18; padding: 3px 6px; }
+  #scr-title .btn { min-height: 36px; padding: 3px 6px; }
+  #scr-title .btn.big { min-height: 42px; }
+  #scr-title .logo { font-size: 1.45rem; }
+}
+@media (min-height: 801px) {
+  #scr-title { padding-bottom: 8px; }
+}
+
