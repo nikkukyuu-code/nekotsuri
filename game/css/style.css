@@ -75,11 +75,12 @@ button { font-family: inherit; }
 .spot-txt > div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .spot-txt small { font-weight: 700; opacity: .7; } .spot-sub { font-size: .7rem; font-weight: 700; color: #d9c3a5; }
 .baits { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
-html:not([lang="ja"]) .bait-chip .bn { white-space: normal; overflow-wrap: anywhere; text-align: center; font-size: .5rem; line-height: 1.05; max-height: 2.2em; }
 .bait-chip { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 3px 1px 2px; min-height: 52px; border-radius: 10px;
   border: 2px solid transparent; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; }
 .bait-chip img { height: 24px; image-rendering: pixelated; }
-.bait-chip .bn { font-size: .56rem; font-weight: 800; line-height: 1.1; white-space: nowrap; overflow: hidden; max-width: 100%; }
+/* Wrap long names (ねずみのおもちゃ etc.) inside the chip; keep chip min-height so the rest of the layout does not move. */
+.bait-chip .bn { font-size: .56rem; font-weight: 800; line-height: 1.1; white-space: normal; overflow-wrap: anywhere; word-break: break-word; text-align: center; overflow: hidden; max-width: 100%; max-height: 2.2em; }
+html:not([lang="ja"]) .bait-chip .bn { font-size: .5rem; line-height: 1.05; }
 .bait-chip .bc { position: absolute; top: -2px; right: 0; font-size: .64rem; font-weight: 900; background: #000a; border-radius: 6px; padding: 0 4px; }
 .bait-chip.sel { border-color: #ffd24a; background: rgba(255,210,74,.28); }
 .bait-chip:disabled { opacity: .35; }
